@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.tablesorter.min.js"></script>
+<script src="js/Chart.min.js"></script>
+<script src="js/moment.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+
+<link rel="stylesheet" href="css/bootstrap.min.css" type="text/css"/>
+<link rel="stylesheet" href="css/cucumber.css" type="text/css"/>
+<link rel="stylesheet" href="css/font-awesome.min.css"/>
+<link rel="shortcut icon" href="images/favicon.png"/>
+
+<script>
+$(document).ready(function() {
+    // this will tell tablesorter to try looking for the data-value attribute
+    // if present, it'll sort by that instead
+    // otherwise, it'll sort by the text content of the table cell
+    $("#tablesorter").tablesorter({
+        textAttribute: 'data-value',
+        // ignores the first row of the header, the 'scenario', 'steps', since
+        // sorting those doesn't make sense
+        selectorHeaders: '> thead tr:not(.dont-sort) th',
+        // use a stable sort
+        sortStable: true
+    });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<title>Cucumber Reports  - Steps Overview</title>
+
+</head>
+<body>
+
+<nav class="navbar navbar-default navbar-fixed-top" id="navigation">
+  <div class="container-fluid">
+    <div class="collapse navbar-collapse">
+      <p class="navbar-text navbar-left">Cucumber Report</p>
+      <ul class="nav navbar-nav navbar-right">
+        <li role="presentation" ><a href="overview-features.html">Features</a></li>
+        <li role="presentation" ><a href="overview-tags.html">Tags</a></li>
+        <li role="presentation"     class="active" ><a href="overview-steps.html">Steps</a></li>
+        <li role="presentation" ><a href="overview-failures.html">Failures</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container-fluid">
+  <div class="col-md-5 col-md-offset-1">
+
+<table class="table table-bordered" id="build-info">
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="info">
+      <td>OMR Branch API Automation</td>
+      <td>23 Dec 2025, 02:18</td>
+    </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="col-md-3 col-md-offset-2">
+  </div>
+</div>
+
+
+<div id="report-lead" class="container-fluid">
+  <div class="col-md-10 col-md-offset-1">
+    <h2>Steps Statistics</h2>
+      <p>The following graph shows step statistics for this build. Below list is based on results.
+ step does not provide information about result then is not listed below.
+ Additionally @Before and @After are not counted because they are part of the scenarios, not steps.</p>
+  </div>
+</div>
+
+<div class="container-fluid" id="report">
+  <div class="row">
+    <div class="col-md-10 col-md-offset-1">
+      <table id="tablesorter" class="stats-table table-hover">
+
+        <thead>
+          <tr class="header">
+            <th>Implementation</th>
+            <th>Occurrences</th>
+            <th>Average duration</th>
+            <th>Max duration</th>
+            <th>Total durations</th>
+            <th>Ratio</th>
+          </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.CommonStep.user_should_verify_the_status_code_is(int)</td>
+              <td>28</td>
+              <td class="duration" data-value="1461100">0.001</td>
+              <td class="duration" data-value="1461100">0.007</td>
+              <td class="duration" data-value="40910800">0.040</td>
+              <td class="failed">96.43%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC001_LoginStep.user_adds_basic_authentication_for_login()</td>
+              <td>7</td>
+              <td class="duration" data-value="71379585">0.071</td>
+              <td class="duration" data-value="71379585">0.486</td>
+              <td class="duration" data-value="499657100">0.499</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC001_LoginStep.user_adds_required_login_headers()</td>
+              <td>7</td>
+              <td class="duration" data-value="233870014">0.233</td>
+              <td class="duration" data-value="233870014">1.626</td>
+              <td class="duration" data-value="1637090100">1.637</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC001_LoginStep.user_sends_request_to_the_login_endpoint(java.lang.String)</td>
+              <td>7</td>
+              <td class="duration" data-value="707934957">0.707</td>
+              <td class="duration" data-value="707934957">2.143</td>
+              <td class="duration" data-value="4955544700">4.955</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC001_LoginStep.user_should_verify_the_login_response_body_contains_first_name_and_save_the_logtoken(java.lang.String)</td>
+              <td>7</td>
+              <td class="duration" data-value="79785357">0.079</td>
+              <td class="duration" data-value="79785357">0.456</td>
+              <td class="duration" data-value="558497500">0.558</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_headers_and_bearer_authorization_for_accessing_address_endpoints()</td>
+              <td>3</td>
+              <td class="duration" data-value="2992866">0.002</td>
+              <td class="duration" data-value="2992866">0.004</td>
+              <td class="duration" data-value="8978600">0.008</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_headers_and_bearer_authorization_for_accessing_address_endpoints_delete()</td>
+              <td>1</td>
+              <td class="duration" data-value="1993100">0.001</td>
+              <td class="duration" data-value="1993100">0.001</td>
+              <td class="duration" data-value="1993100">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_headers_and_bearer_authorization_for_accessing_get_address_endpoints()</td>
+              <td>1</td>
+              <td class="duration" data-value="1995400">0.001</td>
+              <td class="duration" data-value="1995400">0.001</td>
+              <td class="duration" data-value="1995400">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_headers_for_city_list()</td>
+              <td>2</td>
+              <td class="duration" data-value="2993000">0.002</td>
+              <td class="duration" data-value="2993000">0.003</td>
+              <td class="duration" data-value="5986000">0.005</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_headers_for_state_list()</td>
+              <td>2</td>
+              <td class="duration" data-value="3490700">0.003</td>
+              <td class="duration" data-value="3490700">0.004</td>
+              <td class="duration" data-value="6981400">0.006</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_request_body_for_add_new_address(java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,int,int,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="14955850">0.014</td>
+              <td class="duration" data-value="14955850">0.020</td>
+              <td class="duration" data-value="29911700">0.029</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_request_body_to_update_address(java.lang.String,java.lang.String,java.lang.String,java.lang.String,int,int,int,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="15956900">0.015</td>
+              <td class="duration" data-value="15956900">0.015</td>
+              <td class="duration" data-value="15956900">0.015</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_request_body_with_address_id()</td>
+              <td>1</td>
+              <td class="duration" data-value="7979100">0.007</td>
+              <td class="duration" data-value="7979100">0.007</td>
+              <td class="duration" data-value="7979100">0.007</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_adds_request_body_with_state_id_for_city_list()</td>
+              <td>2</td>
+              <td class="duration" data-value="70310900">0.070</td>
+              <td class="duration" data-value="70310900">0.136</td>
+              <td class="duration" data-value="140621800">0.140</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_sends_request_to_add_user_address_endpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="376079750">0.376</td>
+              <td class="duration" data-value="376079750">0.402</td>
+              <td class="duration" data-value="752159500">0.752</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_sends_request_to_city_list_endpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="342664350">0.342</td>
+              <td class="duration" data-value="342664350">0.380</td>
+              <td class="duration" data-value="685328700">0.685</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_sends_request_to_delete_address_endpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="314977900">0.314</td>
+              <td class="duration" data-value="314977900">0.314</td>
+              <td class="duration" data-value="314977900">0.314</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_sends_request_to_get_user_address_endpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="353409300">0.353</td>
+              <td class="duration" data-value="353409300">0.353</td>
+              <td class="duration" data-value="353409300">0.353</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_sends_request_to_state_list_endpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="314852850">0.314</td>
+              <td class="duration" data-value="314852850">0.386</td>
+              <td class="duration" data-value="629705700">0.629</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_sends_request_to_update_user_address_endpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="379250600">0.379</td>
+              <td class="duration" data-value="379250600">0.379</td>
+              <td class="duration" data-value="379250600">0.379</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_should_verify_the_add_user_address_response_message_matches_and_save_the_address_id(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="6499950">0.006</td>
+              <td class="duration" data-value="6499950">0.008</td>
+              <td class="duration" data-value="12999900">0.012</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_should_verify_the_city_list_response_message_matches_and_save_the_city_id(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="30418600">0.030</td>
+              <td class="duration" data-value="30418600">0.047</td>
+              <td class="duration" data-value="60837200">0.060</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_should_verify_the_delete_address_response_message_matches(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="5983000">0.005</td>
+              <td class="duration" data-value="5983000">0.005</td>
+              <td class="duration" data-value="5983000">0.005</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_should_verify_the_get_user_address_response_message_matches(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="18949400">0.018</td>
+              <td class="duration" data-value="18949400">0.018</td>
+              <td class="duration" data-value="18949400">0.018</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_should_verify_the_state_list_response_message_matches_and_save_the_state_id(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="11970400">0.011</td>
+              <td class="duration" data-value="11970400">0.018</td>
+              <td class="duration" data-value="23940800">0.023</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC002_AddressStep.user_should_verify_the_update_user_address_response_message_matches(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="4988100">0.004</td>
+              <td class="duration" data-value="4988100">0.004</td>
+              <td class="duration" data-value="4988100">0.004</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC003_ChangeProfileStep.user_sends_request_to_the_change_profile_endpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="456454600">0.456</td>
+              <td class="duration" data-value="456454600">0.456</td>
+              <td class="duration" data-value="456454600">0.456</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC003_ChangeProfileStep.user_sets_bearer_authorization_using_the_saved_logtoken_for_profile_picture_endpoint()</td>
+              <td>1</td>
+              <td class="duration" data-value="2993000">0.002</td>
+              <td class="duration" data-value="2993000">0.002</td>
+              <td class="duration" data-value="2993000">0.002</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC003_ChangeProfileStep.user_sets_multipart_request_body_with_valid_image_file_for_profile_update()</td>
+              <td>1</td>
+              <td class="duration" data-value="12004600">0.012</td>
+              <td class="duration" data-value="12004600">0.012</td>
+              <td class="duration" data-value="12004600">0.012</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC003_ChangeProfileStep.user_should_verify_the_response_message_is(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="29915200">0.029</td>
+              <td class="duration" data-value="29915200">0.029</td>
+              <td class="duration" data-value="29915200">0.029</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSavesTheCategoryIDForMainCategoryAndSubcategory(java.lang.String,java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="8976200">0.008</td>
+              <td class="duration" data-value="8976200">0.010</td>
+              <td class="duration" data-value="17952400">0.017</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSavesTheVariantIDOfProduct(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="23933800">0.023</td>
+              <td class="duration" data-value="23933800">0.023</td>
+              <td class="duration" data-value="23933800">0.023</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSendsRequestToTheCategoryListEndpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="228479400">0.228</td>
+              <td class="duration" data-value="228479400">0.235</td>
+              <td class="duration" data-value="456958800">0.456</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSendsRequestToTheGetFavouritesEndpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="300013000">0.300</td>
+              <td class="duration" data-value="300013000">0.300</td>
+              <td class="duration" data-value="300013000">0.300</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSendsRequestToTheManageFavouritesEndpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="407659900">0.407</td>
+              <td class="duration" data-value="407659900">0.407</td>
+              <td class="duration" data-value="407659900">0.407</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSendsRequestToTheProductListEndpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="431804650">0.431</td>
+              <td class="duration" data-value="431804650">0.518</td>
+              <td class="duration" data-value="863609300">0.863</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSetsBearerAuthorizationUsingTheSavedLogtokenForFavourites()</td>
+              <td>2</td>
+              <td class="duration" data-value="2991050">0.002</td>
+              <td class="duration" data-value="2991050">0.002</td>
+              <td class="duration" data-value="5982100">0.005</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSetsHeadersForCategoryList()</td>
+              <td>1</td>
+              <td class="duration" data-value="1993200">0.001</td>
+              <td class="duration" data-value="1993200">0.001</td>
+              <td class="duration" data-value="1993200">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSetsHeadersForProductList()</td>
+              <td>1</td>
+              <td class="duration" data-value="2992900">0.002</td>
+              <td class="duration" data-value="2992900">0.002</td>
+              <td class="duration" data-value="2992900">0.002</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSetsRequestBodyWithSavedCategoryIDAndPageNumber(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="6982800">0.006</td>
+              <td class="duration" data-value="6982800">0.006</td>
+              <td class="duration" data-value="6982800">0.006</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userSetsRequestBodyWithSavedVariantIDToAddToFavourites()</td>
+              <td>1</td>
+              <td class="duration" data-value="12968200">0.012</td>
+              <td class="duration" data-value="12968200">0.012</td>
+              <td class="duration" data-value="12968200">0.012</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userShouldVerifyTheCategoryResponseMessageIs(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="12965950">0.012</td>
+              <td class="duration" data-value="12965950">0.017</td>
+              <td class="duration" data-value="25931900">0.025</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userShouldVerifyTheFavouritesListResponseMessageIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="37890600">0.037</td>
+              <td class="duration" data-value="37890600">0.037</td>
+              <td class="duration" data-value="37890600">0.037</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userShouldVerifyTheFavouritesResponseMessageIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="52860000">0.052</td>
+              <td class="duration" data-value="52860000">0.052</td>
+              <td class="duration" data-value="52860000">0.052</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userShouldVerifyTheProductResponseMessageIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="47871800">0.047</td>
+              <td class="duration" data-value="47871800">0.047</td>
+              <td class="duration" data-value="47871800">0.047</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC004_AddFavouritesStep.userShouldVerifyTheSpecificationIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="1995000">0.001</td>
+              <td class="duration" data-value="1995000">0.001</td>
+              <td class="duration" data-value="1995000">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC005_RemoveFavouriteStep.userSendsRequestToTheGetFavouritesEndpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="323960600">0.323</td>
+              <td class="duration" data-value="323960600">0.323</td>
+              <td class="duration" data-value="323960600">0.323</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC005_RemoveFavouriteStep.userSendsRequestToTheManageFavouritesEndpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="279409500">0.279</td>
+              <td class="duration" data-value="279409500">0.279</td>
+              <td class="duration" data-value="279409500">0.279</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC005_RemoveFavouriteStep.userSetsBearerAuthorizationForManagingFavourites()</td>
+              <td>1</td>
+              <td class="duration" data-value="2996000">0.002</td>
+              <td class="duration" data-value="2996000">0.002</td>
+              <td class="duration" data-value="2996000">0.002</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC005_RemoveFavouriteStep.userSetsBearerAuthorizationForRetrievingFavourites()</td>
+              <td>1</td>
+              <td class="duration" data-value="1994400">0.001</td>
+              <td class="duration" data-value="1994400">0.001</td>
+              <td class="duration" data-value="1994400">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC005_RemoveFavouriteStep.userSetsRequestBodyWithSavedVariantIDToRemoveFromFavourites()</td>
+              <td>1</td>
+              <td class="duration" data-value="7986500">0.007</td>
+              <td class="duration" data-value="7986500">0.007</td>
+              <td class="duration" data-value="7986500">0.007</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC005_RemoveFavouriteStep.verifyTheFavouritesListResponseMessageIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="6982100">0.006</td>
+              <td class="duration" data-value="6982100">0.006</td>
+              <td class="duration" data-value="6982100">0.006</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC005_RemoveFavouriteStep.verifyTheRemoveProductResponseMessageIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="10973000">0.010</td>
+              <td class="duration" data-value="10973000">0.010</td>
+              <td class="duration" data-value="10973000">0.010</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC005_RemoveFavouriteStep.verifyTheResponseStatusCodeIs(int)</td>
+              <td>10</td>
+              <td class="duration" data-value="1097890">0.001</td>
+              <td class="duration" data-value="1097890">0.001</td>
+              <td class="duration" data-value="10978900">0.010</td>
+              <td class="failed">70.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sends_request_to_the_add_to_cart_endpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="416615550">0.416</td>
+              <td class="duration" data-value="416615550">0.432</td>
+              <td class="duration" data-value="833231100">0.833</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sends_request_to_the_clear_cart_endpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="258775900">0.258</td>
+              <td class="duration" data-value="258775900">0.261</td>
+              <td class="duration" data-value="517551800">0.517</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sends_request_to_the_create_order_endpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="1801197450">1.801</td>
+              <td class="duration" data-value="1801197450">3.339</td>
+              <td class="duration" data-value="3602394900">3.602</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sends_request_to_the_get_cart_endpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="302056200">0.302</td>
+              <td class="duration" data-value="302056200">0.371</td>
+              <td class="duration" data-value="604112400">0.604</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sends_request_to_the_get_search_product_list_endpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="322139100">0.322</td>
+              <td class="duration" data-value="322139100">0.322</td>
+              <td class="duration" data-value="322139100">0.322</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sends_request_to_the_search_product_endpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="297259900">0.297</td>
+              <td class="duration" data-value="297259900">0.297</td>
+              <td class="duration" data-value="297259900">0.297</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sends_request_to_the_set_address_endpoint(java.lang.String)</td>
+              <td>2</td>
+              <td class="duration" data-value="342557700">0.342</td>
+              <td class="duration" data-value="342557700">0.357</td>
+              <td class="duration" data-value="685115400">0.685</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_bearer_authorization_for_add_to_cart_endpoint()</td>
+              <td>2</td>
+              <td class="duration" data-value="1996000">0.001</td>
+              <td class="duration" data-value="1996000">0.001</td>
+              <td class="duration" data-value="3992000">0.003</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_bearer_authorization_for_clear_cart_endpoint()</td>
+              <td>2</td>
+              <td class="duration" data-value="2990700">0.002</td>
+              <td class="duration" data-value="2990700">0.003</td>
+              <td class="duration" data-value="5981400">0.005</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_bearer_authorization_for_create_order_endpoint()</td>
+              <td>2</td>
+              <td class="duration" data-value="1488150">0.001</td>
+              <td class="duration" data-value="1488150">0.001</td>
+              <td class="duration" data-value="2976300">0.002</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_bearer_authorization_for_get_cart_endpoint()</td>
+              <td>2</td>
+              <td class="duration" data-value="1994750">0.001</td>
+              <td class="duration" data-value="1994750">0.001</td>
+              <td class="duration" data-value="3989500">0.003</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_bearer_authorization_for_get_search_product_list_endpoint()</td>
+              <td>1</td>
+              <td class="duration" data-value="997300">0.000</td>
+              <td class="duration" data-value="997300">0.000</td>
+              <td class="duration" data-value="997300">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_bearer_authorization_for_set_address_endpoint()</td>
+              <td>2</td>
+              <td class="duration" data-value="1495100">0.001</td>
+              <td class="duration" data-value="1495100">0.001</td>
+              <td class="duration" data-value="2990200">0.002</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_headers_for_search_product()</td>
+              <td>1</td>
+              <td class="duration" data-value="2992100">0.002</td>
+              <td class="duration" data-value="2992100">0.002</td>
+              <td class="duration" data-value="2992100">0.002</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_request_body_to_create_order_with_payment_details(io.cucumber.datatable.DataTable)</td>
+              <td>1</td>
+              <td class="duration" data-value="13962200">0.013</td>
+              <td class="duration" data-value="13962200">0.013</td>
+              <td class="duration" data-value="13962200">0.013</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_request_body_to_search_for_product(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="10971200">0.010</td>
+              <td class="duration" data-value="10971200">0.010</td>
+              <td class="duration" data-value="10971200">0.010</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_request_body_using_saved_variant_id()</td>
+              <td>2</td>
+              <td class="duration" data-value="7480550">0.007</td>
+              <td class="duration" data-value="7480550">0.010</td>
+              <td class="duration" data-value="14961100">0.014</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_request_body_with_saved_address_id_and_cart_id()</td>
+              <td>2</td>
+              <td class="duration" data-value="5487250">0.005</td>
+              <td class="duration" data-value="5487250">0.007</td>
+              <td class="duration" data-value="10974500">0.010</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.user_sets_request_body_with_saved_product_id()</td>
+              <td>1</td>
+              <td class="duration" data-value="9974100">0.009</td>
+              <td class="duration" data-value="9974100">0.009</td>
+              <td class="duration" data-value="9974100">0.009</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.verify_the_add_to_cart_response_message_is(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="22938800">0.022</td>
+              <td class="duration" data-value="22938800">0.022</td>
+              <td class="duration" data-value="22938800">0.022</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.verify_the_clear_cart_response_message_is(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="999700">0.000</td>
+              <td class="duration" data-value="999700">0.000</td>
+              <td class="duration" data-value="999700">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.verify_the_create_order_response_message_is(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="20643700">0.020</td>
+              <td class="duration" data-value="20643700">0.020</td>
+              <td class="duration" data-value="20643700">0.020</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.verify_the_get_cart_response_message_is_save_the_cart_id(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="15956600">0.015</td>
+              <td class="duration" data-value="15956600">0.015</td>
+              <td class="duration" data-value="15956600">0.015</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.verify_the_response_includes_product_with_specification_and_save_the_variant_id(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="27925000">0.027</td>
+              <td class="duration" data-value="27925000">0.027</td>
+              <td class="duration" data-value="27925000">0.027</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.verify_the_search_result_includes_product_name_and_save_the_category_id_and_product_id_from_response(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="10969800">0.010</td>
+              <td class="duration" data-value="10969800">0.010</td>
+              <td class="duration" data-value="10969800">0.010</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC006_CreateOrderBySearch.verify_the_set_address_response_message_is(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="4984000">0.004</td>
+              <td class="duration" data-value="4984000">0.004</td>
+              <td class="duration" data-value="4984000">0.004</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.save_the_address_id()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.save_the_cart_id()</td>
+              <td>1</td>
+              <td class="duration" data-value="996700">0.000</td>
+              <td class="duration" data-value="996700">0.000</td>
+              <td class="duration" data-value="996700">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.save_the_variant_id_with_specification(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="996400">0.000</td>
+              <td class="duration" data-value="996400">0.000</td>
+              <td class="duration" data-value="996400">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.user_sends_request_to_the_add_user_address_endpoint(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="995500">0.000</td>
+              <td class="duration" data-value="995500">0.000</td>
+              <td class="duration" data-value="995500">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.user_sets_bearer_authorization_for_address_endpoint()</td>
+              <td>1</td>
+              <td class="duration" data-value="998500">0.000</td>
+              <td class="duration" data-value="998500">0.000</td>
+              <td class="duration" data-value="998500">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.user_sets_headers_for_category_list()</td>
+              <td>1</td>
+              <td class="duration" data-value="998100">0.000</td>
+              <td class="duration" data-value="998100">0.000</td>
+              <td class="duration" data-value="998100">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.user_sets_headers_for_product_list()</td>
+              <td>1</td>
+              <td class="duration" data-value="996100">0.000</td>
+              <td class="duration" data-value="996100">0.000</td>
+              <td class="duration" data-value="996100">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.user_sets_request_body_to_add_address(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="3991500">0.003</td>
+              <td class="duration" data-value="3991500">0.003</td>
+              <td class="duration" data-value="3991500">0.003</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.user_sets_request_body_to_create_order_with(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="3988300">0.003</td>
+              <td class="duration" data-value="3988300">0.003</td>
+              <td class="duration" data-value="3988300">0.003</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.user_sets_request_body_with_category_id_and_page_no(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="998900">0.000</td>
+              <td class="duration" data-value="998900">0.000</td>
+              <td class="duration" data-value="998900">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.verify_the_response_contains_product(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="3994800">0.003</td>
+              <td class="duration" data-value="3994800">0.003</td>
+              <td class="duration" data-value="3994800">0.003</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">com.omrbranch.stepdefinition.TC007_CategoryCreateOrder.verify_the_response_message_is_and_save_the_order_id(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+        </tbody>
+
+        <tfoot class="total">
+          <tr>
+            <td>92</td>
+            <td>181</td>
+            <td class="duration">0.119</td>
+            <td class="duration">4.955</td>
+            <td class="duration">21.638</td>
+            <td>Totals</td>
+          </tr>
+        </tfoot>
+
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<nav class="navbar navbar-default" id="footer">
+  <div class="container-fluid">
+    <p class="navbar-text navbar-right">
+        <small>generate Cucumber HTML reports via:&nbsp;</small>
+        <a class="navbar-link" href="https://github.com/jenkinsci/cucumber-reports-plugin">Jenkins Plugin</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/cucumber-reporting">Standalone</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/cucumber-sandwich">Sandwich</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/maven-cucumber-reporting">Maven</a>
+        &nbsp;&nbsp;
+    </p>
+  </div>
+</nav>
+
+</body>
+</html>
